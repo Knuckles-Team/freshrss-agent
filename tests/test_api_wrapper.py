@@ -4,12 +4,14 @@ import pytest
 
 from freshrss_agent.api import FreshRSSApi
 
+from .fixtures import TEST_AUTH_TOKEN, TEST_PASSWORD, TEST_STALE_TOKEN
+
 
 def _client():
     return FreshRSSApi(
         base_url="http://freshrss.local",
         username="admin",
-        api_password="pw",
+        api_password=TEST_PASSWORD,
     )
 
 
@@ -32,7 +34,7 @@ def test_client_login_parses_auth_token():
 def test_stream_contents_parses_items_and_continuation():
     """CONCEPT:FR-OS.identity.frss stream_contents maps GReader params and parses items."""
     client = _client()
-    client._auth_token = "TKN"  # skip login
+    client._auth_token = TEST_AUTH_TOKEN  # skip login
     payload = {
         "items": [
             {
@@ -67,7 +69,7 @@ def test_stream_contents_parses_items_and_continuation():
 def test_request_reauths_once_on_401():
     """CONCEPT:FR-OS.identity.frss request re-runs ClientLogin once and retries on HTTP 401."""
     client = _client()
-    client._auth_token = "STALE"
+    client._auth_token = TEST_STALE_TOKEN
     unauthorized = MagicMock(status_code=401)
     ok = MagicMock(status_code=200)
     ok.json.return_value = {"items": [], "continuation": None}

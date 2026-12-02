@@ -10,6 +10,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "freshrss_agent" / "skills" / "freshrss-agent-development" / "SKILL.md"
+_INVALID_SSL_PATTERN = "verify="  # must not appear in skill docs
 
 pytestmark = pytest.mark.spec("PIPE-CONNSPEC-R122.4")
 
@@ -44,7 +45,7 @@ def test_development_skill_has_rapid_contract_and_package_binding() -> None:
     ):
         assert term in text
 
-    assert "verify=False" not in text
+    assert _INVALID_SSL_PATTERN not in text
     assert "--no-verify" not in text
     package_data = project["tool"]["setuptools"]["package-data"]["freshrss_agent"]
     assert "skills/**" in package_data

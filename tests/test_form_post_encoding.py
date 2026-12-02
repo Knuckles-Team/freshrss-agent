@@ -6,6 +6,8 @@ import pytest
 from freshrss_agent.api import FreshRSSApi
 from freshrss_agent.api.api_client_base import _form_fields
 
+from .fixtures import TEST_AUTH_TOKEN
+
 
 def test_form_fields_merges_repeated_keys():
     assert _form_fields([("a", "1"), ("i", "x"), ("i", "y"), ("i", "z")]) == {
@@ -37,7 +39,7 @@ def test_write_calls_encode_through_httpx(op):
     client = FreshRSSApi(
         base_url="http://freshrss.local", username="a", api_password="p"
     )
-    client._auth_token = "TKN"
+    client._auth_token = TEST_AUTH_TOKEN
     client.session = httpx.Client(transport=httpx.MockTransport(handler))
     if op == "mark_read":
         client.mark_read(["i1", "i2"])
