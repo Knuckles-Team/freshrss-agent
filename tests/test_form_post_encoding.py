@@ -6,7 +6,7 @@ import pytest
 from freshrss_agent.api import FreshRSSApi
 from freshrss_agent.api.api_client_base import _form_fields
 
-from .fixtures import TEST_AUTH_TOKEN
+from .fixtures import TEST_AUTH_TOKEN, TEST_PASSWORD
 
 
 def test_form_fields_merges_repeated_keys():
@@ -37,7 +37,7 @@ def test_write_calls_encode_through_httpx(op):
         return httpx.Response(200, text="OK")
 
     client = FreshRSSApi(
-        base_url="http://freshrss.local", username="a", api_password="p"
+        base_url="http://freshrss.local", username="a", api_password=TEST_PASSWORD
     )
     client._auth_token = TEST_AUTH_TOKEN
     client.session = httpx.Client(transport=httpx.MockTransport(handler))
