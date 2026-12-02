@@ -98,6 +98,10 @@ class FreshRSSClientBase:
             self._login()
         return {"Authorization": f"GoogleLogin auth={self._auth_token}"}
 
+    def get_auth_headers_for_logging(self) -> dict[str, str]:
+        """Return auth headers with credentials redacted — for logging only."""
+        return {"Authorization": "GoogleLogin auth=[REDACTED]"}
+
     def _get_write_token(self) -> str:
         """Fetch a short-lived POST token required by write actions."""
         response = self.session.get(

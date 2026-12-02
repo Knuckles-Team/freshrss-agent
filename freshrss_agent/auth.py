@@ -79,7 +79,7 @@ def get_client(
                     subject_token=subject_token,
                     http_client=http_client,
                 )
-            logger.info("Using OIDC delegated token", extra={"url": base_url})
+            logger.info("Using OIDC delegated token")
             _client = ApiClientSystem(
                 base_url=base_url,
                 username=username,
@@ -90,9 +90,9 @@ def get_client(
         except Exception as e:
             logger.error(
                 "OIDC delegation failed",
-                extra={"error_type": type(e).__name__, "error_message": str(e)},
+                extra={"error_type": type(e).__name__},
             )
-            raise RuntimeError(f"Token exchange failed: {str(e)}") from e
+            raise RuntimeError("Token exchange failed") from e
 
     # --- Path 2: Fixed Credentials (FRESHRSS_API_PASSWORD) ---
     logger.info("Using fixed credentials")
@@ -105,9 +105,8 @@ def get_client(
         )
     except (AuthError, UnauthorizedError) as e:
         raise RuntimeError(
-            f"AUTHENTICATION ERROR: The credentials provided are not valid for '{base_url}'. "
-            f"Please check your FRESHRSS_API_PASSWORD and FRESHRSS_URL environment variables. "
-            f"Error details: {str(e)}"
+            "AUTHENTICATION ERROR: The credentials provided are not valid. "
+            "Check the runtime API password and URL configuration."
         ) from e
     except Exception as e:
         raise RuntimeError(
