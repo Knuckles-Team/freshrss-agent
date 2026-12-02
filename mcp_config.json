@@ -8,8 +8,9 @@
       ],
       "env": {
         "FRESHRSS_KG_AUTO_INGEST": "True",
-        "FRESHRSS_URL": "http://localhost:8080",
-        "FRESHRSS_USER": "admin",
+        "FRESHRSS_URL": "${FRESHRSS_URL}",
+        "FRESHRSS_USER": "${FRESHRSS_USER}",
+        "FRESHRSS_API_PASSWORD": "${FRESHRSS_API_PASSWORD}",
         "INGESTTOOL": "True",
         "READERTOOL": "True",
         "SUBSCRIPTIONSTOOL": "True"

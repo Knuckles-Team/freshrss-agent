@@ -18,7 +18,7 @@ import freshrss_agent.auth as auth_module
 from freshrss_agent.api import FreshRSSApi
 from freshrss_agent.auth import get_client
 
-from .fixtures import TEST_PASSWORD
+from .fixtures import TEST_AUTH_TOKEN, TEST_PASSWORD, TEST_STALE_TOKEN
 
 
 def _self_signed_ca_pem(common_name: str) -> str:
@@ -74,7 +74,7 @@ def test_client_honors_named_tls_profile():
         os.environ,
         {
             "FRESHRSS_URL": "https://freshrss.example",
-            "FRESHRSS_API_PASSWORD": "pw",
+            "FRESHRSS_API_PASSWORD": TEST_PASSWORD,
             "FRESHRSS_TLS_PROFILE": "private-pki",
             "TLS_PROFILES": catalog,
         },
