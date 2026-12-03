@@ -16,9 +16,10 @@ from types import SimpleNamespace
 from typing import Any
 
 import pytest
-from scion_sdk.ingest import KnowledgeIngest
+from scion_sdk.ingest import AcceptedContract, KnowledgeIngest
 
 from freshrss_agent.kg_ingest import (
+    CONTRACT,
     ingest_documents,
     ingest_entities,
     ingest_feed_items,
@@ -30,6 +31,9 @@ from freshrss_agent.kg_ingest import (
 class _FakeTransport:
     def __init__(self) -> None:
         self.requests: list[Any] = []
+
+    async def accepted_contract(self, _connector: str) -> AcceptedContract:
+        return AcceptedContract(CONTRACT.digest)
 
     async def source_status(self, connector: str, stream: str) -> Any:
         return SimpleNamespace(
