@@ -1,5 +1,7 @@
 # CONN-FRESHRSS-AGENT-CONNECTOR-CONTENT — The connector serves its packaged content
 
+Part: conn.knowledge.freshrss-agent — freshrss-agent
+
 Owner: freshrss-agent. Cross-repo IDs: `SCION-CONNECTOR-CONTROL-R071`, `SCION-CONNECTOR-CONTROL-R073`.
 
 ## Purpose and user stories
