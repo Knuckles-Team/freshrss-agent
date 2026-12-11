@@ -32,8 +32,8 @@ from typing import Any
 
 from scion_sdk.connector_identity import connector_name
 from scion_sdk.ingest import (
-    ContractSource,
     ChangeSet,
+    ContractSource,
     Document,
     Entity,
     IngestError,
@@ -309,6 +309,6 @@ def maybe_ingest_items(items: Any) -> dict[str, int] | None:
         return None
     try:
         return asyncio.run(ingest_feed_items(items))
-    except Exception as e:  # noqa: BLE001 — fetch flow must never break on KG
+    except Exception as e:  # fetch flow must never break on KG
         logger.debug("KG auto-ingest skipped: %s", e)
         return None
