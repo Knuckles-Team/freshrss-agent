@@ -28,6 +28,48 @@ from .api import ApiClientSystem
 logger = logging.getLogger(__name__)
 _client = None
 
+# Sensitive field names to mask in log output
+_SENSITIVE_KEYS = frozenset(
+    {
+        "api_password",
+        "token",
+        "access_token",
+        "password",
+        "passwd",
+        "secret",
+        "credential",
+        "api_key",
+        "apikey",
+        "authorization",
+    }
+)
+
+
+def _mask(value: str, visible: int = 4) -> str:
+    """Return *value* with the middle masked for safe logging."""
+    if not value:
+        return "[EMPTY]"
+    if len(value) <= visible:
+        return value[:2] + "****"
+    return value[:visible] + "****" + value[-2:]
+
+
+def _sanitize_kwargs(kwargs: dict[str, str]) -> dict[str, str]:
+    """Redact sensitive fields from logging kwargs."""
+    return {
+        k: (_mask(v) if k.lower() in _SENSITIVE_KEYS else v) for k, v in kwargs.items()
+    }
+
+
+def _log_auth(message: str, **kwargs: str) -> None:
+    """Log a message with sensitive fields automatically redacted."""
+    extra = kwargs.get("extra", {})
+    clean_extra = _sanitize_kwargs(extra)
+    if clean_extra:
+        logger.info(message, extra={"_auth_context": clean_extra})
+    else:
+        logger.info(message)
+
 
 def get_client(
     url: str | None = None,
@@ -79,7 +121,7 @@ def get_client(
                     subject_token=subject_token,
                     http_client=http_client,
                 )
-            logger.info("Using OIDC delegated token", extra={"url": base_url})
+            logger.info("Using OIDC delegated token")
             _client = ApiClientSystem(
                 base_url=base_url,
                 username=username,
@@ -90,9 +132,9 @@ def get_client(
         except Exception as e:
             logger.error(
                 "OIDC delegation failed",
-                extra={"error_type": type(e).__name__, "error_message": str(e)},
+                extra={"error_type": type(e).__name__},
             )
-            raise RuntimeError(f"Token exchange failed: {str(e)}") from e
+            raise RuntimeError("Token exchange failed") from e
 
     # --- Path 2: Fixed Credentials (FRESHRSS_API_PASSWORD) ---
     logger.info("Using fixed credentials")
@@ -105,9 +147,8 @@ def get_client(
         )
     except (AuthError, UnauthorizedError) as e:
         raise RuntimeError(
-            f"AUTHENTICATION ERROR: The credentials provided are not valid for '{base_url}'. "
-            f"Please check your FRESHRSS_API_PASSWORD and FRESHRSS_URL environment variables. "
-            f"Error details: {str(e)}"
+            "AUTHENTICATION ERROR: The credentials provided are not valid. "
+            "Check the runtime API password and URL configuration."
         ) from e
     except Exception as e:
         raise RuntimeError(

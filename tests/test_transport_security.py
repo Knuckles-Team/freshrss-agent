@@ -18,6 +18,8 @@ import freshrss_agent.auth as auth_module
 from freshrss_agent.api import FreshRSSApi
 from freshrss_agent.auth import get_client
 
+from .fixtures import TEST_AUTH_TOKEN, TEST_PASSWORD, TEST_STALE_TOKEN
+
 
 def _self_signed_ca_pem(common_name: str) -> str:
     now = datetime.now(timezone.utc)
@@ -41,7 +43,7 @@ def test_client_verifies_by_default():
     """No TLS env vars configured -> the resolved profile still verifies."""
     with patch.dict(os.environ, {}, clear=True):
         client = FreshRSSApi(
-            base_url="http://freshrss.local", username="admin", api_password="pw"
+            base_url="http://freshrss.local", username="admin", api_password=TEST_PASSWORD
         )
         assert client.tls_profile.verify_enabled is True
 
@@ -54,7 +56,7 @@ def test_client_honors_ca_bundle_profile(tmp_path):
     ca_bundle.write_text(_self_signed_ca_pem("Synthetic FreshRSS Test Root"))
     with patch.dict(os.environ, {"SSL_CERT_FILE": str(ca_bundle)}, clear=True):
         client = FreshRSSApi(
-            base_url="https://freshrss.example", username="admin", api_password="pw"
+            base_url="https://freshrss.example", username="admin", api_password=TEST_PASSWORD
         )
         assert client.tls_profile.verify_enabled is True
         assert client.tls_profile.ca_bundle_path == ca_bundle
@@ -72,7 +74,7 @@ def test_client_honors_named_tls_profile():
         os.environ,
         {
             "FRESHRSS_URL": "https://freshrss.example",
-            "FRESHRSS_API_PASSWORD": "pw",
+            "FRESHRSS_API_PASSWORD": TEST_PASSWORD,
             "FRESHRSS_TLS_PROFILE": "private-pki",
             "TLS_PROFILES": catalog,
         },
