@@ -1,0 +1,37 @@
+{
+  "topic": "freshrss-agent — the connector serves its packaged content",
+  "voice": "af_heart",
+  "speed": 165,
+  "sentences": [
+    {
+      "beat": "hook",
+      "source": "README.md",
+      "text": "Reader tools: freshrss_stream_contents, freshrss_item_contents, freshrss_unread_count."
+    },
+    {
+      "beat": "framing",
+      "source": "README.md",
+      "text": "freshrss-agent serves its domain over MCP as an agent-connector-sdk connector."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "Subscription tools: freshrss_subscription_list, freshrss_categories, freshrss_subscribe, freshrss_unsubscribe, freshrss_label, freshrss_mark_read, freshrss_star."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "GReader operation, minimizing token overhead and tool bloat in LLM contexts."
+    },
+    {
+      "beat": "use",
+      "source": "README.md",
+      "text": "A copy-paste template lives in .env.example."
+    },
+    {
+      "beat": "start",
+      "source": "README.md",
+      "text": "Every variable the server reads."
+    }
+  ]
+}
