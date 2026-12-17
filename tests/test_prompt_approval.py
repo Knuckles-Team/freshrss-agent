@@ -1,4 +1,4 @@
-"""Every prompt states what it changes and waits for approval on each destructive tool it names (CONN-FRESHRSS-AGENT-CONNECTOR-CONTENT-R008)."""
+"""Every prompt states what it changes and waits for approval on each destructive tool it names (CONN-FRESHRSS-AGENT-CONNECTOR-CONTENT-R010)."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-pytestmark = [pytest.mark.spec("CONN-FRESHRSS-AGENT-CONNECTOR-CONTENT-R008")]
+pytestmark = [pytest.mark.spec("CONN-FRESHRSS-AGENT-CONNECTOR-CONTENT-R010")]
 
 PROMPTS = Path(__file__).resolve().parents[1] / "freshrss_agent" / "prompts"
 MARK = "Changes and approval:"

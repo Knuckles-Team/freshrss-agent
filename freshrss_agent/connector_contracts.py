@@ -330,4 +330,5 @@ ROLES = (
 EFFECTS = {
     "freshrss_ingest_items": "write",
     "freshrss_ingest_subscriptions": "write",
+    "freshrss_subscribe": "write",
 }
