@@ -20,6 +20,25 @@ skill whose certification or tool-schema fingerprint does not match the
 installed package. Use the compact/intent-oriented tool surface for delegated
 agents; expose verbose per-operation tools only for compatibility or debugging.
 
+## FreshRSS connection settings
+
+| Variable | Meaning | Default |
+|----------|---------|---------|
+| `FRESHRSS_URL` | Base URL of the FreshRSS instance; the client calls `{FRESHRSS_URL}/api/greader.php/...` | `http://localhost:8080` |
+| `FRESHRSS_USER` | FreshRSS user name (sent as the GReader `Email` field) | none |
+| `FRESHRSS_API_PASSWORD` | The **API password** set in the FreshRSS profile (not the login password); inject it from a secret provider | none |
+| `FRESHRSS_TLS_PROFILE` / `FRESHRSS_TLS_PROFILE_REF` | Named outbound TLS policy; peer and hostname verification stay mandatory | system trust |
+| `FRESHRSS_KG_AUTO_INGEST` | Set to `false` to stop stream reads from writing fetched items into the knowledge graph | on |
+
+## Authentication flow
+
+The client uses the Google Reader flow: `ClientLogin` exchanges the user name
+and API password for an `Auth` token, which is sent on later requests as
+`Authorization: GoogleLogin auth=<token>`. Write actions (subscribe,
+unsubscribe, label, mark read, star) also send a short-lived write token
+fetched from the `token` endpoint. On an HTTP 401 the client logs in again once
+and retries the request; a failed login raises an authentication error.
+
 ## Runtime values and secrets
 
 - Supply service endpoints, tenant identifiers, credentials, and model keys
