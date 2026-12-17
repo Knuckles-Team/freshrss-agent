@@ -42,11 +42,19 @@ The fleet operator and the engine rely on this behaviour of ``: its pack adds te
 
 - **FR-001**: Default content. Rows: `CONN-FRESHRSS-AGENT-CONNECTOR-CONTENT-R001`.
 - **FR-002**: The pack extends only the core ontology. Rows: `CONN-FRESHRSS-AGENT-CONNECTOR-CONTENT-R002`.
+- **FR-003**: Feed curator agent: keep the subscription list and its categories tidy and free of duplicates. Rows: `CONN-FRESHRSS-AGENT-CONNECTOR-CONTENT-R004`.
+- **FR-004**: Feed reader agent. Rows: `CONN-FRESHRSS-AGENT-CONNECTOR-CONTENT-R005`.
+- **FR-005**: Knowledge curator agent. Rows: `CONN-FRESHRSS-AGENT-CONNECTOR-CONTENT-R006`.
+- **FR-006**: FreshRSS operator agent. Rows: `CONN-FRESHRSS-AGENT-CONNECTOR-CONTENT-R007`.
 
 ## Success Criteria
 
 - **SC-001**: `resources/list` includes `skill://` and `ontology://`; `prompts/list` includes each packaged prompt. Rows: `CONN-FRESHRSS-AGENT-CONNECTOR-CONTENT-R001`.
 - **SC-002**: The served Turtle declares none of the listed core terms. Rows: `CONN-FRESHRSS-AGENT-CONNECTOR-CONTENT-R002`.
+- **SC-003**: The prompt `freshrss-feed-curator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-FRESHRSS-AGENT-CONNECTOR-CONTENT-R004`.
+- **SC-004**: The prompt `freshrss-feed-reader` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-FRESHRSS-AGENT-CONNECTOR-CONTENT-R005`.
+- **SC-005**: The prompt `freshrss-knowledge-curator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-FRESHRSS-AGENT-CONNECTOR-CONTENT-R006`.
+- **SC-006**: The prompt `freshrss-operator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-FRESHRSS-AGENT-CONNECTOR-CONTENT-R007`.
 
 ## Assumptions
 
@@ -59,3 +67,7 @@ The fleet operator and the engine rely on this behaviour of ``: its pack adds te
 |---|---|---|---|---|
 | FR-001 | `CONN-FRESHRSS-AGENT-CONNECTOR-CONTENT-R001` | [plan.md](plan.md) | T-001 | [test-spec.md](test-spec.md) |
 | FR-002 | `CONN-FRESHRSS-AGENT-CONNECTOR-CONTENT-R002` | plan.md Production caller chain | T-002 | tests/test_ontology_extends_core.py::test_pack_declares_no_core_term |
+| FR-003 | `CONN-FRESHRSS-AGENT-CONNECTOR-CONTENT-R004` | [plan.md](plan.md) | T-003 | [test-spec.md](test-spec.md) |
+| FR-004 | `CONN-FRESHRSS-AGENT-CONNECTOR-CONTENT-R005` | [plan.md](plan.md) | T-004 | [test-spec.md](test-spec.md) |
+| FR-005 | `CONN-FRESHRSS-AGENT-CONNECTOR-CONTENT-R006` | [plan.md](plan.md) | T-005 | [test-spec.md](test-spec.md) |
+| FR-006 | `CONN-FRESHRSS-AGENT-CONNECTOR-CONTENT-R007` | [plan.md](plan.md) | T-006 | [test-spec.md](test-spec.md) |

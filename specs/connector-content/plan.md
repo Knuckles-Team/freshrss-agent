@@ -54,6 +54,10 @@ The repository pre-commit hooks apply: `ruff-format`, `connector-standard`, `sec
 
 1. `CONN-FRESHRSS-AGENT-CONNECTOR-CONTENT-R001`: the `freshrss-mcp` console script (pyproject.toml) loads the `scion_sdk.connector` entry point `freshrss_agent:connector` -> freshrss_agent/__init__.py::connector (a Connector with no content= argument) -> the SDK default content registration serves skill://, ontology:// and prompts.
 2. `CONN-FRESHRSS-AGENT-CONNECTOR-CONTENT-R002`: the ontology loader reads `freshrss_agent/ontology/` at server start; the engine imports the served pack and finds no redeclared core term.
+3. `CONN-FRESHRSS-AGENT-CONNECTOR-CONTENT-R004`: MCP `prompts/list` -> `freshrss_agent/prompts/freshrss-feed-curator.json` served by the SDK from the package.
+4. `CONN-FRESHRSS-AGENT-CONNECTOR-CONTENT-R005`: MCP `prompts/list` -> `freshrss_agent/prompts/freshrss-feed-reader.json` served by the SDK from the package.
+5. `CONN-FRESHRSS-AGENT-CONNECTOR-CONTENT-R006`: MCP `prompts/list` -> `freshrss_agent/prompts/freshrss-knowledge-curator.json` served by the SDK from the package.
+6. `CONN-FRESHRSS-AGENT-CONNECTOR-CONTENT-R007`: MCP `prompts/list` -> `freshrss_agent/prompts/freshrss-operator.json` served by the SDK from the package.
 
 ## Cross-repo seams
 

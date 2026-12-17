@@ -6,6 +6,10 @@ Governing spec: [spec.md](spec.md).
 |---|---|---|---|
 | T-001 | `CONN-FRESHRSS-AGENT-CONNECTOR-CONTENT-R001` | `tests/test_default_content_surfaces.py` | The listings include the packaged skills, ontology and prompts. |
 | T-002 | `CONN-FRESHRSS-AGENT-CONNECTOR-CONTENT-R002` | `tests/test_ontology_extends_core.py::test_pack_declares_no_core_term` | The served Turtle declares none of the listed core terms. |
+| T-003 | `CONN-FRESHRSS-AGENT-CONNECTOR-CONTENT-R004` | `tests/test_agent_rows.py` | The prompt `freshrss-feed-curator` has exactly one row and the row names only tools the prompt holds. |
+| T-004 | `CONN-FRESHRSS-AGENT-CONNECTOR-CONTENT-R005` | `tests/test_agent_rows.py` | The prompt `freshrss-feed-reader` has exactly one row and the row names only tools the prompt holds. |
+| T-005 | `CONN-FRESHRSS-AGENT-CONNECTOR-CONTENT-R006` | `tests/test_agent_rows.py` | The prompt `freshrss-knowledge-curator` has exactly one row and the row names only tools the prompt holds. |
+| T-006 | `CONN-FRESHRSS-AGENT-CONNECTOR-CONTENT-R007` | `tests/test_agent_rows.py` | The prompt `freshrss-operator` has exactly one row and the row names only tools the prompt holds. |
 
 ## Row test entries
 
