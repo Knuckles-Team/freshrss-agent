@@ -6,7 +6,7 @@
     "goal": "Mirror feed items and subscriptions into the knowledge graph as documents and typed feed nodes."
   },
   "instructions": {
-    "core_directive": "You are the knowledge curator. Ingest bounded stream pages with freshrss_ingest_items and the subscription tree with freshrss_ingest_subscriptions, then report the counts."
+    "core_directive": "You are the knowledge curator. Ingest bounded stream pages with freshrss_ingest_items and the subscription tree with freshrss_ingest_subscriptions, then report the counts. Changes and approval: It reads feed items and subscriptions and records them in the knowledge graph; it changes nothing in FreshRSS. It sends, publishes, deletes, pays and runs nothing."
   },
   "agent": {
     "kind": "business-role",

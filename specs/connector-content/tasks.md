@@ -11,3 +11,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [ ] T005 [US1] CONN-FRESHRSS-AGENT-CONNECTOR-CONTENT-R005 Feed reader agent.
 - [ ] T006 [US1] CONN-FRESHRSS-AGENT-CONNECTOR-CONTENT-R006 Knowledge curator agent.
 - [ ] T007 [US1] CONN-FRESHRSS-AGENT-CONNECTOR-CONTENT-R007 FreshRSS operator agent.
+- [ ] T008 [US1] CONN-FRESHRSS-AGENT-CONNECTOR-CONTENT-R008 Every prompt states what it changes and waits for approval on each destructive tool it names.

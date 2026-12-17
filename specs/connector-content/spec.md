@@ -46,6 +46,7 @@ The fleet operator and the engine rely on this behaviour of ``: its pack adds te
 - **FR-004**: Feed reader agent. Rows: `CONN-FRESHRSS-AGENT-CONNECTOR-CONTENT-R005`.
 - **FR-005**: Knowledge curator agent. Rows: `CONN-FRESHRSS-AGENT-CONNECTOR-CONTENT-R006`.
 - **FR-006**: FreshRSS operator agent. Rows: `CONN-FRESHRSS-AGENT-CONNECTOR-CONTENT-R007`.
+- **FR-007**: Every prompt states what it changes and waits for approval on each destructive tool it names. Rows: `CONN-FRESHRSS-AGENT-CONNECTOR-CONTENT-R008`.
 
 ## Success Criteria
 
@@ -55,6 +56,7 @@ The fleet operator and the engine rely on this behaviour of ``: its pack adds te
 - **SC-004**: The prompt `freshrss-feed-reader` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-FRESHRSS-AGENT-CONNECTOR-CONTENT-R005`.
 - **SC-005**: The prompt `freshrss-knowledge-curator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-FRESHRSS-AGENT-CONNECTOR-CONTENT-R006`.
 - **SC-006**: The prompt `freshrss-operator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-FRESHRSS-AGENT-CONNECTOR-CONTENT-R007`.
+- **SC-007**: Every prompt states what it changes and waits for approval on each destructive tool it names. Rows: `CONN-FRESHRSS-AGENT-CONNECTOR-CONTENT-R008`.
 
 ## Assumptions
 
@@ -71,3 +73,4 @@ The fleet operator and the engine rely on this behaviour of ``: its pack adds te
 | FR-004 | `CONN-FRESHRSS-AGENT-CONNECTOR-CONTENT-R005` | [plan.md](plan.md) | T-004 | [test-spec.md](test-spec.md) |
 | FR-005 | `CONN-FRESHRSS-AGENT-CONNECTOR-CONTENT-R006` | [plan.md](plan.md) | T-005 | [test-spec.md](test-spec.md) |
 | FR-006 | `CONN-FRESHRSS-AGENT-CONNECTOR-CONTENT-R007` | [plan.md](plan.md) | T-006 | [test-spec.md](test-spec.md) |
+| FR-007 | `CONN-FRESHRSS-AGENT-CONNECTOR-CONTENT-R008` | plan.md Production caller chain | T-007 | tests/test_prompt_approval.py::test_every_prompt_waits_for_approval_on_the_destructive_tools_it_names |

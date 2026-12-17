@@ -5,6 +5,7 @@ import time
 from typing import Any
 
 import httpx
+from scion_sdk.mcp.destructive import destructive_operation
 
 _GATEWAY_TIMEOUTS = (502, 504)
 
@@ -91,6 +92,7 @@ class SubscriptionsMixin:
         found = self._find_subscription(feed_url)
         return {"status": "subscribed", "id": found.get("id") if found else None}
 
+    @destructive_operation
     def unsubscribe(self, feed_url: str) -> dict[str, Any]:
         """Unsubscribe from a feed given its URL or its ``feed/<n>`` id.
 
