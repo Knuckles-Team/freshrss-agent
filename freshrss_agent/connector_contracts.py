@@ -328,6 +328,7 @@ ROLES = (
 #: What each hand-written tool does: read, write (adds or edits, recoverable) or destructive
 #: (overwrites, deletes, sends, runs code or changes access); served as the tool's annotations.
 EFFECTS = {
+    "freshrss_mark_read": "write",
     "freshrss_ingest_items": "write",
     "freshrss_ingest_subscriptions": "write",
 }
