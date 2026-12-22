@@ -415,7 +415,7 @@ to just this package. Ask your agent to **"deploy `freshrss-agent` with agent-os
 
 | Install mode | Command |
 |------|---------|
-| Bare-metal, prod (PyPI) | `uvx freshrss-mcp` · or `uv tool install freshrss-agent` |
+| Bare-metal, prod (PyPI) | `uvx --from "freshrss-agent[mcp]" freshrss-mcp` · or `uv tool install freshrss-agent` |
 | Bare-metal, dev (editable) | `uv pip install -e ".[all]"` · or `pip install -e ".[all]"` |
 | Container, dev (editable) | deploy `docker/compose.dev.yml` (source-mounted at `/src`; edits live on restart) |
 
